@@ -1,0 +1,53 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+
+const response = await fetch('https://dummyjson.com/quotes/random');
+const data = await response.json();
+const quoteText = data.quote;
+const author = data.author;
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="stylesheet" href="/src/css/styles.css" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Get to work!</title>
+        
+        <BaseHead />
+    </head>
+    <body>
+        <h2>"{quoteText}"</h2>
+        <p>- {author}</p>
+
+        <button id="speech-btn">Motivate me 🔊</button>
+        
+        <a href="/">👈 Terug naar het overzicht</a>
+
+        <script define:vars={{ quoteText }}>
+    // Luister naar de ViewTransitions overgang
+    document.addEventListener('astro:page-load', () => {
+        
+        // Zoek de knop die we net hebben gemaakt
+        const btn = document.getElementById('speech-btn');
+        
+        if (btn) {
+            btn.onclick = () => {
+                // Maak de spraak aan met jouw quote
+                const speech = new SpeechSynthesisUtterance(quoteText);
+                
+                // Stel de stem in (optioneel, maar leuk voor het effect)
+                speech.rate = 1;
+                speech.pitch = 0.01;
+                speech.lang = 'en-US';
+                
+                // Laat de browser praten!
+                window.speechSynthesis.speak(speech);
+            };
+        }
+    });
+</script>
+    </body>
+</html>

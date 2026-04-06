@@ -1,17 +1,22 @@
 ---
-
+import BaseHead from '../components/BaseHead.astro';
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="stylesheet" href="/src/css/styles.css" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>No Excuses</title>
+        
+        <BaseHead />
+    </head>
+    <body>
+        <h1>No Excuses!</h1>
+        <p>Kies je smoes:</p>
+        
+        <a href="/motivation">"Ik heb geen zin vandaag"</a>
+    </body>
 </html>
